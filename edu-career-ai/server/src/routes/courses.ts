@@ -1,11 +1,11 @@
-import express from 'express';
+import express, { Request, Response } from 'express';
 import { authenticateToken, AuthRequest } from '../middleware/auth';
 import { Course, Enrollment, TimetableSlot, Assignment, Submission } from '../models/Course';
 
 const router = express.Router();
 
 // Get all courses
-router.get('/', async (req, res) => {
+router.get('/', async (req: Request, res: Response) => {
   try {
     const courses = await Course.find();
     res.json(courses);
@@ -16,7 +16,7 @@ router.get('/', async (req, res) => {
 });
 
 // Get user enrollments
-router.get('/enrollments', authenticateToken, async (req: AuthRequest, res) => {
+router.get('/enrollments', authenticateToken, async (req: AuthRequest, res: Response) => {
   try {
     const userId = req.user!._id;
     const enrollments = await Enrollment.find({ userId }).populate('courseId');
@@ -28,7 +28,7 @@ router.get('/enrollments', authenticateToken, async (req: AuthRequest, res) => {
 });
 
 // Enroll in course
-router.post('/enroll', authenticateToken, async (req: AuthRequest, res) => {
+router.post('/enroll', authenticateToken, async (req: AuthRequest, res: Response) => {
   try {
     const { courseId } = req.body;
     const userId = req.user!._id;
@@ -50,7 +50,7 @@ router.post('/enroll', authenticateToken, async (req: AuthRequest, res) => {
 });
 
 // Get user timetable
-router.get('/timetable', authenticateToken, async (req: AuthRequest, res) => {
+router.get('/timetable', authenticateToken, async (req: AuthRequest, res: Response) => {
   try {
     const userId = req.user!._id;
     
@@ -69,7 +69,7 @@ router.get('/timetable', authenticateToken, async (req: AuthRequest, res) => {
 });
 
 // Get assignments for user's courses
-router.get('/assignments', authenticateToken, async (req: AuthRequest, res) => {
+router.get('/assignments', authenticateToken, async (req: AuthRequest, res: Response) => {
   try {
     const userId = req.user!._id;
     
@@ -88,7 +88,7 @@ router.get('/assignments', authenticateToken, async (req: AuthRequest, res) => {
 });
 
 // Submit assignment
-router.post('/assignments/:assignmentId/submit', authenticateToken, async (req: AuthRequest, res) => {
+router.post('/assignments/:assignmentId/submit', authenticateToken, async (req: AuthRequest, res: Response) => {
   try {
     const { assignmentId } = req.params;
     const { submissionText, fileUrl } = req.body;

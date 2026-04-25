@@ -1,4 +1,4 @@
-import express from 'express';
+import express, { Response } from 'express';
 import { body, validationResult } from 'express-validator';
 import { authenticateToken, AuthRequest } from '../middleware/auth';
 import User from '../models/User';
@@ -17,7 +17,7 @@ router.put('/profile', authenticateToken, [
   body('experienceLevel').optional().trim(),
   body('preferredWorkType').optional().trim(),
   body('skills').optional().isArray(),
-], async (req: AuthRequest, res) => {
+], async (req: AuthRequest, res: Response) => {
   try {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {

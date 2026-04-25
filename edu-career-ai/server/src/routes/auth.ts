@@ -1,4 +1,4 @@
-import express from 'express';
+import express, { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { body, validationResult } from 'express-validator';
@@ -13,7 +13,7 @@ router.post('/register', [
   body('password').isLength({ min: 6 }),
   body('firstName').optional().trim(),
   body('lastName').optional().trim(),
-], async (req, res) => {
+], async (req: Request, res: Response) => {
   try {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -69,7 +69,7 @@ router.post('/register', [
 router.post('/login', [
   body('email').isEmail().normalizeEmail(),
   body('password').exists(),
-], async (req, res) => {
+], async (req: Request, res: Response) => {
   try {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -114,7 +114,7 @@ router.post('/login', [
 });
 
 // Get current user
-router.get('/me', authenticateToken, async (req: AuthRequest, res) => {
+router.get('/me', authenticateToken, async (req: AuthRequest, res: Response) => {
   try {
     const user = req.user!;
     res.json({
@@ -136,7 +136,7 @@ router.get('/me', authenticateToken, async (req: AuthRequest, res) => {
 });
 
 // Logout (client-side token removal)
-router.post('/logout', (req, res) => {
+router.post('/logout', (req: Request, res: Response) => {
   res.json({ message: 'Logout successful' });
 });
 

@@ -1,11 +1,11 @@
-import express from 'express';
+import express, { Request, Response } from 'express';
 import { authenticateToken, AuthRequest } from '../middleware/auth';
 import { JobOpportunity, JobApplication, Resume } from '../models/Job';
 
 const router = express.Router();
 
 // Get all active job opportunities
-router.get('/', async (req, res) => {
+router.get('/', async (req: Request, res: Response) => {
   try {
     const jobs = await JobOpportunity.find({ isActive: true }).populate('postedBy', 'firstName lastName');
     res.json(jobs);
@@ -16,7 +16,7 @@ router.get('/', async (req, res) => {
 });
 
 // Create job opportunity
-router.post('/', authenticateToken, async (req: AuthRequest, res) => {
+router.post('/', authenticateToken, async (req: AuthRequest, res: Response) => {
   try {
     const jobData = {
       ...req.body,
@@ -34,7 +34,7 @@ router.post('/', authenticateToken, async (req: AuthRequest, res) => {
 });
 
 // Apply for job
-router.post('/:jobId/apply', authenticateToken, async (req: AuthRequest, res) => {
+router.post('/:jobId/apply', authenticateToken, async (req: AuthRequest, res: Response) => {
   try {
     const { jobId } = req.params;
     const { coverLetter, resumeUrl } = req.body;
@@ -62,7 +62,7 @@ router.post('/:jobId/apply', authenticateToken, async (req: AuthRequest, res) =>
 });
 
 // Get user's job applications
-router.get('/applications', authenticateToken, async (req: AuthRequest, res) => {
+router.get('/applications', authenticateToken, async (req: AuthRequest, res: Response) => {
   try {
     const userId = req.user!._id;
     const applications = await JobApplication.find({ userId }).populate('jobId');
@@ -74,7 +74,7 @@ router.get('/applications', authenticateToken, async (req: AuthRequest, res) => 
 });
 
 // Get user's resumes
-router.get('/resumes', authenticateToken, async (req: AuthRequest, res) => {
+router.get('/resumes', authenticateToken, async (req: AuthRequest, res: Response) => {
   try {
     const userId = req.user!._id;
     const resumes = await Resume.find({ userId });
@@ -86,7 +86,7 @@ router.get('/resumes', authenticateToken, async (req: AuthRequest, res) => {
 });
 
 // Create/Update resume
-router.post('/resumes', authenticateToken, async (req: AuthRequest, res) => {
+router.post('/resumes', authenticateToken, async (req: AuthRequest, res: Response) => {
   try {
     const resumeData = {
       ...req.body,
