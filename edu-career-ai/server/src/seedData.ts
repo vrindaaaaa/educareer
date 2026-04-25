@@ -206,8 +206,7 @@ export const seedDatabase = async () => {
     console.error('Error seeding database:', error);
   }
 };
-// Run t
-his script directly if called
+// Run this script directly if called
 if (require.main === module) {
   mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/edu-career-ai')
     .then(async () => {
